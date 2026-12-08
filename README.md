@@ -13,9 +13,9 @@ Clone the repository into your local machine.
 git clone https://github.com/i-ow/art-in-a-haystack.git
 ```
 
-Open Rstudio and open `haystack_dashboard.Rmd`
+Open Rstudio and open `haystack_dashboard.Rmd`. Click run all in the top right corner of `haystack_dashboard.Rmd`.
 
-It may take a minute for all images to load.
+It may take a few minutes for all the images to load.
 
 ## Navigating
 
