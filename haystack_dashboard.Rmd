@@ -7,7 +7,7 @@ output: html_document
 
 ```{r loadData}
 #load general dataset 
-data_unaltered <- read.csv("MetObjects.txt") #must download this from https://github.com/metmuseum/openaccess
+data_unaltered <- read.csv("haystack_data.csv")
 ```
 
 ```{r loadLibraries}
