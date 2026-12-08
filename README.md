@@ -1,2 +1,2 @@
 # art-in-a-haystack
-Dashboard displaying public domain art from the MET filtered by subject and color.
+Virtual art museum built with Shiny in R displaying public domain art from the Metropolitan Museum of art filtered by subject and color.
