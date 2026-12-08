@@ -1,7 +1,62 @@
 # art-in-a-haystack
-Art in a Haystack is a virtual art museum built with Shiny in R displaying public domain art from the Metropolitan Museum of art filtered by subject and color.
 
-To visit the museum, download haystack_dashboard.Rmd, haystack_data.csv, and all the folders except ne_110m_admin_0_coutnries. Then run haystack_dashboard.Rmd to create Art in a Haystack.
+## Overview
+Art in a Haystack is a virtual art museum built with `Shiny` in `R` displaying public domain art from the Metropolitan Museum of Art.
 
-None of the other files need to be run to use Art in a Haystack but are provided to document the process of making it.
-ne_110m_admin_0_countries provides files to make a world map in geo_time_distribution_visualizations.Rmd, all the other folders contain images that are used to build Art in a Haystack, geo_time_distribution_visualizations.Rmd made visualizations showing where the art pieces in Art in a Haystack come from and when they were made, MET_subject_EDA.ipynb explored the most frequent subjects appearing in the Met's collection and made overarching subject categories, automate_met_image_download.ipynb web scraped the Met's online catalog and automatically downloaded the images used in Art in a Haystack, color_filtering.ipynb sorted images as having red, yellow, green, blue, black, or none of those colors, and subset_met_data.ipynb created a smaller dataset that could be uploaded to GitHub. To use any of these files, first download the full csv from https://github.com/metmuseum/openaccess, and name it MetObjects.txt and place it in your cloned repository. The csv was too big to upload to GitHub directly.
+The exhibits in Art in a Haystack are arranged by subject or color, rather than the typical practice of grouping art from the same movement, so that art from different places and time can be viewed together and compared. 
+
+## How to visit the Museum
+
+Clone the repository into your local machine.
+
+```
+git clone https://github.com/i-ow/art-in-a-haystack.git
+```
+
+Open Rstudio and open `haystack_dashboard.Rmd`
+
+It may take a minute for all images to load.
+
+## Navigating
+
+Once `haystack_dashboard.Rmd` has loaded, click on each tab to see a different art exhibit. The first five tabs display art with commonly occurring subjects: animals, the human figure, sea, land, and flowers. Look at these to explore how universal themes have been portrayed across different cultures. The other five tabs feature art with common colors: red, yellow, green, blue, and black. Visit these tabs to explore aesthetic similarities between art from around the world and throughout time. Hover the mouse over any image to read a description of the art piece.
+
+## How was Art in a Haystack made?
+
+None of the other files in this repository, need to be run to visit the museum, but are provided to document the process of making it. The files are explained below.
+
+## Exploratory analysis
+
+Clone the Met Museum metadata into your folder.
+
+```
+git clone https://github.com/metmuseum/openaccess.git
+```
+
+Then copy and rename the CSV containing all the objects into the main folder.
+
+```
+cp ./openaccess/MetObjects.csv ./MetObjects.txt
+```
+
+Using this metadata, we then can explore answers to the following questions:
+
+### Where do the art pieces come from?
+
+`geo_time_distribution_visualizations.Rmd`
+
+### What are the most frequent subjects?
+
+`Met_subject_EDA.ipynb`
+
+### How were the colors in the art pieces identified?
+`color_filtering.ipynb`
+
+### How were the images downloaded?
+`automate_met_image_download.ipynb`
+
+### How was metadata condensed to a smaller csv?
+`subset_met_data.ipynb`
+
+### Acknowledgments
+The art featured in Art in a Haystack is all in the public domain, and was accessed using the Met's open access policy (https://www.metmuseum.org/policies/image-resources). The descriptions of the art pieces come from the Met's open access metadata csv (https://github.com/metmuseum/openaccess). For more information about any of the art pieces, look them up on the Met's online catalog (https://www.metmuseum.org/art/collection/search).
