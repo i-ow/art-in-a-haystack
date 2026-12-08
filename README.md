@@ -23,7 +23,7 @@ Once `haystack_dashboard.Rmd` has loaded, click on each tab to see a different a
 
 ## How was Art in a Haystack made?
 
-None of the other files in this repository, need to be run to visit the museum, but are provided to document the process of making it. The files are explained below.
+None of the other files in this repository need to be run to visit the museum, but are provided to document the process of making it. The files are explained below.
 
 ## Exploratory analysis
 
