@@ -5,8 +5,13 @@ To visit the museum, first download the csv file from https://github.com/metmuse
 
 None of the other files need to be run to use Art in a Haystack but are provided to document the process of making it.
 -ne_110m_admin_0_countries provides files to make a world map in geo_time_distribution_visualizations.Rmd
+
 -all the other folders contain images that are used to build Art in a Haystack
+
 -geo_time_distribution_visualizations.Rmd made visualizations showing where the art pieces in Art in a Haystack come from and when they were made
+
 -MET_subject_EDA.ipynb explored the most frequent subjects appearing in the Met's collection and made overarching subject categories
+
 -automate_met_image_download.ipynb web scraped the Met's online catalog and automatically downloaded the images used in Art in a Haystack
+
 -color_filtering.ipynb sorted images as having red, yellow, green, blue, black, or none of those colors
