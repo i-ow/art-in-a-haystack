@@ -59,4 +59,4 @@ Using this metadata, we then can explore answers to the following questions:
 `subset_met_data.ipynb`
 
 ### Acknowledgements
-The art featured in Art in a Haystack is all in the public domain, and was accessed using the Met's open access policy (https://www.metmuseum.org/policies/image-resources). The descriptions of the art pieces come from the Met's open access metadata csv (https://github.com/metmuseum/openaccess). For more information about any of the art pieces, look them up on the Met's online catalog (https://www.metmuseum.org/art/collection/search).
+The art featured in Art in a Haystack is all in the public domain. The images were accessed using the Met's open access policy (https://www.metmuseum.org/policies/image-resources). The descriptions of the art pieces come from the Met's open access metadata csv (https://github.com/metmuseum/openaccess). For more information about any of the art pieces, look them up on the Met's online catalog (https://www.metmuseum.org/art/collection/search).
