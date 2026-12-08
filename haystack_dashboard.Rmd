@@ -698,7 +698,7 @@ for (i in 1:num_images){
 ```{r dashboard}
 ui <- fluidPage(theme = bs_theme(preset = "minty"),
   titlePanel("Art in a Haystack"),
-  wellPanel("Click on the different tabs above like Animals or Red to see art from the Metropolitan Museum of Art with that subject or color. Hover your mouse over an image to find out more information about it."),
+  wellPanel("Click on the different tabs like Animals or Red to see art from the Metropolitan Museum of Art with that subject or color. Hover your mouse over an image to find out more information about it."),
   wellPanel(navset_pill(
   nav_panel("Animals", 
             fluidRow(column(align = "center", width = 3, card(imageOutput(a[1], hover = "ahover1"),card_footer(htmlOutput("ameta1")))),       
@@ -1225,17 +1225,17 @@ ui <- fluidPage(theme = bs_theme(preset = "minty"),
 
 server <- function(input, output, session) {
   #buffers so metadata in last row doesn't disappear abruptly when you hit the bottom of the image
-  ack = "The images and descriptions of the art pieces come from the Metropolitan Museum of Art's open access policy under a Creative Commons Zero License (see https://www.metmuseum.org/policies/image-resources for more information). To learn more about an art piece, it can be searched on the Metropolitan Museum of Art's online catalog: https://www.metmuseum.org/art/collection/search"
-  output$abuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$hfbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$sbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$lbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$fbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$rbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$ybuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$gbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$bbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
-  output$kbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  ack = "The images and descriptions of the art pieces come from the Metropolitan Museum of Art's open access policy under a Creative Commons Zero License (see https://www.metmuseum.org/policies/image-resources for more information). To learn more about an art piece, look it up on the Metropolitan Museum of Art's online catalog: https://www.metmuseum.org/art/collection/search"
+  output$abuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$hfbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$sbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$lbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$fbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$rbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$ybuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$gbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$bbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
+  output$kbuffer <- renderText(paste0("<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", ack, "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>", "<p>","<p>"))
   
   #show metadata descriptions when you hover over pictures
   
@@ -3229,8 +3229,6 @@ output$id3395 <- renderImage({list(src = "red/3395.jpg",
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   output$id10827 <- renderImage({list(src = "black/10827.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11050 <- renderImage({list(src = "black/11050.jpg", 
-         contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
   output$id11055 <- renderImage({list(src = "black/11055.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   output$id11133 <- renderImage({list(src = "black/11133.jpg", 
