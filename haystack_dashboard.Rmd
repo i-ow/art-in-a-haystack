@@ -7,7 +7,7 @@ output: html_document
 
 ```{r loadData}
 #load general dataset 
-data_unaltered <- read.csv("C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/MetObjects.txt")
+data_unaltered <- read.csv("MetObjects.txt") #must download this from https://github.com/metmuseum/openaccess
 ```
 
 ```{r loadLibraries}
@@ -1220,23 +1220,22 @@ ui <- fluidPage(theme = bs_theme(preset = "minty"),
                      column(align = "center",width = 3,card(imageOutput(k[48], hover = "khover48"),card_footer(htmlOutput("kmeta48")))),
                       column(align = "center",width = 3,card(imageOutput(k[49], hover = "khover49"),card_footer(htmlOutput("kmeta49")))),
                       column(align = "center",width = 3,card(imageOutput(k[50], hover = "khover50"),card_footer(htmlOutput("kmeta50"))))),
-            fluidRow(column(width = 12,card(htmlOutput("kbuffer"))))),
-    nav_panel("FAQ",
-              "put in citations")
+            fluidRow(column(width = 12,card(htmlOutput("kbuffer")))))
 )))
 
 server <- function(input, output, session) {
-  #buffers so metadata in last row doesn't disappear abruptyl when you hit the bottom of the image
-  output$abuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$hfbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$sbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$lbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$fbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$rbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$ybuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$gbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$bbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
-  output$kbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p>")
+  #buffers so metadata in last row doesn't disappear abruptly when you hit the bottom of the image
+  ack = "The images and descriptions of the art pieces come from the Metropolitan Museum of Art's open access policy under a Creative Commons Zero License (see https://www.metmuseum.org/policies/image-resources for more information). To learn more about an art piece, it can be searched on the Metropolitan Museum of Art's online catalog: https://www.metmuseum.org/art/collection/search"
+  output$abuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$hfbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$sbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$lbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$fbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$rbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$ybuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$gbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$bbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
+  output$kbuffer <- renderText("<p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> <p> https://www.metmuseum.org/art/collection/search")
   
   #show metadata descriptions when you hover over pictures
   
@@ -2262,1093 +2261,1093 @@ server <- function(input, output, session) {
     (kd50)}) 
 
   #read in pictures
-  #animal pictures; pulling pictures from public_highlights folder: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-  output$id3497 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/3497.jpg", 
+  #animal pictures
+  output$id3497 <- renderImage({list(src = "animal/3497.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38159 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/38159.jpg", 
+  output$id38159 <- renderImage({list(src = "animal/38159.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39901 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/39901.jpg", 
+  output$id39901 <- renderImage({list(src = "animal/39901.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40001 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/40001.jpg", 
+  output$id40001 <- renderImage({list(src = "animal/40001.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id42301 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/42301.jpg", 
+  output$id42301 <- renderImage({list(src = "animal/42301.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id78186 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/78186.jpg", 
+  output$id78186 <- renderImage({list(src = "animal/78186.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id325089 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/325089.jpg", 
+  output$id325089 <- renderImage({list(src = "animal/325089.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id208816 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/208816.jpg", 
+    output$id208816 <- renderImage({list(src = "animal/208816.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id242006 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/242006.jpg", 
+  output$id242006 <- renderImage({list(src = "animal/242006.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id251050 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/251050.jpg", 
+  output$id251050 <- renderImage({list(src = "animal/251050.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254779 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/254779.jpg", 
+  output$id254779 <- renderImage({list(src = "animal/254779.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id307975 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/307975.jpg", 
+  output$id307975 <- renderImage({list(src = "animal/307975.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id310542 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/310542.jpg", 
+  output$id310542 <- renderImage({list(src = "animal/310542.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id310552 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/310552.jpg", 
+    output$id310552 <- renderImage({list(src = "animal/310552.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id310563 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/310563.jpg", 
+  output$id310563 <- renderImage({list(src = "animal/310563.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id311944 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/311944.jpg", 
+  output$id311944 <- renderImage({list(src = "animal/311944.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id312231 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/312231.jpg", 
+  output$id312231 <- renderImage({list(src = "animal/312231.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id313330 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/313330.jpg", 
+  output$id313330 <- renderImage({list(src = "animal/313330.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id322608 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/322608.jpg", 
+  output$id322608 <- renderImage({list(src = "animal/322608.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324111 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324111.jpg", 
+  output$id324111 <- renderImage({list(src = "animal/324111.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324917 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324917.jpg", 
+  output$id324917 <- renderImage({list(src = "animal/324917.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id316594 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/316594.jpg", 
+  output$id316594 <- renderImage({list(src = "animal/316594.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id324029 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324029.jpg", 
+    output$id324029 <- renderImage({list(src = "animal/324029.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324075 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324075.jpg", 
+  output$id324075 <- renderImage({list(src = "animal/324075.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id325955 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/325955.jpg", 
+  output$id325955 <- renderImage({list(src = "animal/325955.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id326230 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/326230.jpg", 
+  output$id326230 <- renderImage({list(src = "animal/326230.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id326623 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/326623.jpg", 
+  output$id326623 <- renderImage({list(src = "animal/326623.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id327399 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/327399.jpg", 
+  output$id327399 <- renderImage({list(src = "animal/327399.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id329076 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/329076.jpg", 
+  output$id329076 <- renderImage({list(src = "animal/329076.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id716022 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/716022.jpg", 
+  output$id716022 <- renderImage({list(src = "misc_images/716022.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id329078 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/329078.jpg", 
+  output$id329078 <- renderImage({list(src = "animal/329078.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337487 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337487.jpg", 
+  output$id337487 <- renderImage({list(src = "animal/337487.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id435702 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/435702.jpg", 
+  output$id435702 <- renderImage({list(src = "animal/435702.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id65284 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/65284.jpg", 
+  output$id65284 <- renderImage({list(src = "misc_images/65284.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451042 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451042.jpg", 
+  output$id451042 <- renderImage({list(src = "animal/451042.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id59564 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/59564.jpg", 
+  output$id59564 <- renderImage({list(src = "misc_images/59564.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id453351 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/453351.jpg", 
+  output$id453351 <- renderImage({list(src = "animal/453351.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id456949 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/456949.jpg", 
+    output$id456949 <- renderImage({list(src = "animal/456949.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id471061 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/471061.jpg", 
+  output$id471061 <- renderImage({list(src = "animal/471061.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id501227 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/501227.jpg", 
+  output$id501227 <- renderImage({list(src = "animal/501227.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id311950 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/311950.jpg", 
+  output$id311950 <- renderImage({list(src = "misc_images/311950.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544887 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/544887.jpg", 
+  output$id544887 <- renderImage({list(src = "animal/544887.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544227 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/544227.jpg", 
+  output$id544227 <- renderImage({list(src = "animal/544227.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751539 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/751539.jpg", 
+  output$id751539 <- renderImage({list(src = "animal/751539.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id311262 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/311262.jpg", 
+  output$id311262 <- renderImage({list(src = "misc_images/311262.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id319065 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/319065.jpg", 
+  output$id319065 <- renderImage({list(src = "misc_images/319065.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id853104 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/853104.jpg", 
+  output$id853104 <- renderImage({list(src = "misc_images/853104.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id316526 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/316526.jpg", 
+  output$id316526 <- renderImage({list(src = "misc_images/316526.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id59162 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/59162.jpg", 
+  output$id59162 <- renderImage({list(src = "misc_images/59162.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id316679 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/316679.jpg", 
+  output$id316679 <- renderImage({list(src = "misc_images/316679.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
-  #human figure; pulling pictures from public_highlights folder or misc_images: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-  output$id265556 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/265556.jpg", 
+  #human figure; pulling pictures from human_figure folder or misc_images
+  output$id265556 <- renderImage({list(src = "human_figure/265556.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38006 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/38006.jpg", 
+  output$id38006 <- renderImage({list(src = "human_figure/38006.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38228 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/38228.jpg", 
+  output$id38228 <- renderImage({list(src = "human_figure/38228.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38267 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/38267.jpg", 
+  output$id38267 <- renderImage({list(src = "human_figure/38267.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451270 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451270.jpg", 
+  output$id451270 <- renderImage({list(src = "human_figure/451270.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38905 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/38905.jpg", 
+  output$id38905 <- renderImage({list(src = "human_figure/38905.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id59669 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/59669.jpg", 
+  output$id59669 <- renderImage({list(src = "human_figure/59669.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id191803 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/191803.jpg", 
+  output$id191803 <- renderImage({list(src = "human_figure/191803.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id202614 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/202614.jpg", 
+  output$id202614 <- renderImage({list(src = "human_figure/202614.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id204812 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/204812.jpg", 
+  output$id204812 <- renderImage({list(src = "human_figure/204812.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id785466 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/785466.jpg", 
+  output$id785466 <- renderImage({list(src = "human_figure/785466.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id206399 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/206399.jpg", 
+  output$id206399 <- renderImage({list(src = "human_figure/206399.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id483438 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/483438.jpg", 
+  output$id483438 <- renderImage({list(src = "human_figure/483438.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id242408 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/242408.jpg", 
+  output$id242408 <- renderImage({list(src = "human_figure/242408.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id248902 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/248902.jpg", 
+  output$id248902 <- renderImage({list(src = "human_figure/248902.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254819 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/254819.jpg", 
+  output$id254819 <- renderImage({list(src = "human_figure/254819.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id310325 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/310325.jpg", 
+  output$id310325 <- renderImage({list(src = "human_figure/310325.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id314362 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/314362.jpg", 
+  output$id314362 <- renderImage({list(src = "human_figure/314362.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id310870 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/310870.jpg", 
+  output$id310870 <- renderImage({list(src = "human_figure/310870.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id318622 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/318622.jpg", 
+  output$id318622 <- renderImage({list(src = "human_figure/318622.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id312429 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/312429.jpg", 
+  output$id312429 <- renderImage({list(src = "human_figure/312429.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id313654 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/313654.jpg", 
+  output$id313654 <- renderImage({list(src = "human_figure/313654.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id313658 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/313658.jpg", 
+  output$id313658 <- renderImage({list(src = "human_figure/313658.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id314204 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/314204.jpg", 
+  output$id314204 <- renderImage({list(src = "human_figure/314204.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id314826 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/314826.jpg", 
+  output$id314826 <- renderImage({list(src = "human_figure/314826.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id316682 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/316682.jpg", 
+  output$id316682 <- renderImage({list(src = "human_figure/316682.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id318764 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/318764.jpg", 
+  output$id318764 <- renderImage({list(src = "human_figure/318764.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id325688 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/325688.jpg", 
+  output$id325688 <- renderImage({list(src = "human_figure/325688.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324492 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324492.jpg", 
+  output$id324492 <- renderImage({list(src = "human_figure/324492.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id323163 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/323163.jpg", 
+  output$id323163 <- renderImage({list(src = "human_figure/323163.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324155 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/324155.jpg", 
+  output$id324155 <- renderImage({list(src = "human_figure/324155.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id334002 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/334002.jpg", 
+  output$id334002 <- renderImage({list(src = "human_figure/334002.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id336256 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/336256.jpg", 
+  output$id336256 <- renderImage({list(src = "human_figure/336256.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id337063 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337063.jpg", 
+    output$id337063 <- renderImage({list(src = "human_figure/337063.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id359453 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/359453.jpg", 
+  output$id359453 <- renderImage({list(src = "human_figure/359453.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id468716 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/468716.jpg", 
+  output$id468716 <- renderImage({list(src = "human_figure/468716.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544680 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/544680.jpg", 
+  output$id544680 <- renderImage({list(src = "human_figure/544680.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id502290 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/502290.jpg", 
+  output$id502290 <- renderImage({list(src = "misc_images/502290.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40763 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/40763.jpg", 
+  output$id40763 <- renderImage({list(src = "misc_images/40763.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id626371 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/626371.jpg", 
+  output$id626371 <- renderImage({list(src = "misc_images/626371.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37443 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/37443.jpg", 
+  output$id37443 <- renderImage({list(src = "misc_images/37443.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id61085 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/61085.jpg", 
+  output$id61085 <- renderImage({list(src = "misc_images/61085.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id319468 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/319468.jpg", 
+  output$id319468 <- renderImage({list(src = "misc_images/319468.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436939 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/436939.jpg", 
+  output$id436939 <- renderImage({list(src = "misc_images/436939.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id489092 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/489092.jpg", 
+  output$id489092 <- renderImage({list(src = "misc_images/489092.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id313626 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/313626.jpg", 
+  output$id313626 <- renderImage({list(src = "misc_images/313626.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id317826 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/317826.jpg", 
+  output$id317826 <- renderImage({list(src = "misc_images/317826.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id396801 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/396801.jpg", 
+  output$id396801 <- renderImage({list(src = "misc_images/396801.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751536 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/751536.jpg", 
+  output$id751536 <- renderImage({list(src = "misc_images/751536.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id12090 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/12090.jpg", 
+  output$id12090 <- renderImage({list(src = "misc_images/12090.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
   #sea pictures
-  output$id451838 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/451838.jpg", 
+  output$id451838 <- renderImage({list(src = "misc_images/451838.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id441379 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/441379.jpg", 
+  output$id441379 <- renderImage({list(src = "misc_images/441379.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10554 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/10554.jpg", 
+  output$id10554 <- renderImage({list(src = "sea/10554.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id855873 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/855873.jpg", 
+  output$id855873 <- renderImage({list(src = "misc_images/855873.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10983 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/10983.jpg", 
+  output$id10983 <- renderImage({list(src = "sea/10983.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11125 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11125.jpg", 
+  output$id11125 <- renderImage({list(src = "sea/11125.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id312626 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/312626.jpg", 
+  output$id312626 <- renderImage({list(src = "misc_images/312626.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11907 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11907.jpg", 
+  output$id11907 <- renderImage({list(src = "sea/11907.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id12388 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/12388.jpg", 
+  output$id12388 <- renderImage({list(src = "sea/12388.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id236691 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/236691.jpg", 
+  output$id236691 <- renderImage({list(src = "sea/236691.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id261941 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/261941.jpg", 
+  output$id261941 <- renderImage({list(src = "sea/261941.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id264711 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/264711.jpg", 
+  output$id264711 <- renderImage({list(src = "sea/264711.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id266644 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/266644.jpg", 
+  output$id266644 <- renderImage({list(src = "sea/266644.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id361765 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/361765.jpg", 
+  output$id361765 <- renderImage({list(src = "misc_images/361765.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id335287 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/335287.jpg", 
+  output$id335287 <- renderImage({list(src = "sea/335287.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337489 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337489.jpg", 
+  output$id337489 <- renderImage({list(src = "sea/337489.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337702 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337702.jpg", 
+  output$id337702 <- renderImage({list(src = "sea/337702.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id454611 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/454611.jpg", 
+  output$id454611 <- renderImage({list(src = "sea/454611.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459235 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/459235.jpg", 
+  output$id459235 <- renderImage({list(src = "sea/459235.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id469879 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/469879.jpg", 
+  output$id469879 <- renderImage({list(src = "sea/469879.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544214 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/544214.jpg", 
+  output$id544214 <- renderImage({list(src = "sea/544214.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544766 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/544766.jpg", 
+  output$id544766 <- renderImage({list(src = "sea/544766.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id548338 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/548338.jpg", 
+  output$id548338 <- renderImage({list(src = "sea/548338.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id47342 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/47342.jpg", 
+  output$id47342 <- renderImage({list(src = "misc_images/47342.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10207 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/10207.jpg", 
+  output$id10207 <- renderImage({list(src = "sea/10207.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10464 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/10464.jpg", 
+  output$id10464 <- renderImage({list(src = "sea/10464.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11050 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11050.jpg", 
+  output$id11050 <- renderImage({list(src = "sea/11050.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id748587 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/748587.jpg", 
+  output$id748587 <- renderImage({list(src = "misc_images/748587.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id314693 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/314693.jpg", 
+  output$id314693 <- renderImage({list(src = "misc_images/314693.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38097 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/38097.jpg", 
+  output$id38097 <- renderImage({list(src = "misc_images/38097.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11325 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11325.jpg", 
+  output$id11325 <- renderImage({list(src = "sea/11325.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11396 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11396.jpg", 
+  output$id11396 <- renderImage({list(src = "sea/11396.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11417 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11417.jpg", 
+  output$id11417 <- renderImage({list(src = "sea/11417.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11981 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11981.jpg", 
+  output$id11981 <- renderImage({list(src = "sea/11981.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13115 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13115.jpg", 
+  output$id13115 <- renderImage({list(src = "sea/13115.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id287896 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/287896.jpg", 
+  output$id287896 <- renderImage({list(src = "misc_images/287896.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id255938 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/255938.jpg", 
+  output$id255938 <- renderImage({list(src = "misc_images/255938.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id20768 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/20768.jpg", 
+  output$id20768 <- renderImage({list(src = "sea/20768.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id44918 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/44918.jpg", 
+  output$id44918 <- renderImage({list(src = "sea/44918.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id193344 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/193344.jpg", 
+  output$id193344 <- renderImage({list(src = "sea/193344.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id267019 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/267019.jpg", 
+  output$id267019 <- renderImage({list(src = "sea/267019.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id316457 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/316457.jpg", 
+  output$id316457 <- renderImage({list(src = "sea/316457.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337499 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337499.jpg", 
+  output$id337499 <- renderImage({list(src = "sea/337499.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id435908 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/435908.jpg", 
+  output$id435908 <- renderImage({list(src = "sea/435908.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436947 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/436947.jpg", 
+  output$id436947 <- renderImage({list(src = "sea/436947.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id62503 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/62503.jpg", 
+  output$id62503 <- renderImage({list(src = "misc_images/62503.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id466289 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/466289.jpg", 
+  output$id466289 <- renderImage({list(src = "sea/466289.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id501802 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/501802.jpg", 
+  output$id501802 <- renderImage({list(src = "sea/501802.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id55011 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/55011.jpg", 
+  output$id55011 <- renderImage({list(src = "misc_images/55011.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id36527 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/misc_images/36527.jpg", 
+  output$id36527 <- renderImage({list(src = "misc_images/36527.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
   #display land pictures
-  output$id6779 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/6779.jpg", 
+  output$id6779 <- renderImage({list(src = "land/6779.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id8241 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/8241.jpg", 
+    output$id8241 <- renderImage({list(src = "land/8241.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id11619 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11619.jpg", 
+    output$id11619 <- renderImage({list(src = "land/11619.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id13052 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13052.jpg", 
+    output$id13052 <- renderImage({list(src = "land/13052.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id13184 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13184.jpg", 
+    output$id13184 <- renderImage({list(src = "land/13184.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id13315 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13315.jpg", 
+    output$id13315 <- renderImage({list(src = "land/13315.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id13751 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13751.jpg", 
+    output$id13751 <- renderImage({list(src = "land/13751.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id16577 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/16577.jpg", 
+    output$id16577 <- renderImage({list(src = "land/16577.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id21355 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/21355.jpg", 
+    output$id21355 <- renderImage({list(src = "land/21355.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id36131 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/36131.jpg", 
+    output$id36131 <- renderImage({list(src = "land/36131.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id39668 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/39668.jpg", 
+    output$id39668 <- renderImage({list(src = "land/39668.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id39888 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/39888.jpg", 
+    output$id39888 <- renderImage({list(src = "land/39888.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id39915 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/39915.jpg", 
+    output$id39915 <- renderImage({list(src = "land/39915.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id40055 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/40055.jpg", 
+    output$id40055 <- renderImage({list(src = "land/40055.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id42183 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/42183.jpg", 
+    output$id42183 <- renderImage({list(src = "land/42183.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id44858 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/44858.jpg", 
+    output$id44858 <- renderImage({list(src = "land/44858.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id49156 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/49156.jpg", 
+    output$id49156 <- renderImage({list(src = "land/49156.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id50444 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/50444.jpg", 
+    output$id50444 <- renderImage({list(src = "land/50444.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id50897 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/50897.jpg", 
+    output$id50897 <- renderImage({list(src = "land/50897.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id65584 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/65584.jpg", 
+    output$id65584 <- renderImage({list(src = "land/65584.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id74448 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/74448.jpg", 
+    output$id74448 <- renderImage({list(src = "land/74448.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id195223 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/195223.jpg", 
+    output$id195223 <- renderImage({list(src = "land/195223.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id250939 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/250939.jpg", 
+    output$id250939 <- renderImage({list(src = "land/250939.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id250945 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/250945.jpg", 
+    output$id250945 <- renderImage({list(src = "land/250945.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id266133 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/266133.jpg", 
+    output$id266133 <- renderImage({list(src = "land/266133.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id267087 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/267087.jpg", 
+    output$id267087 <- renderImage({list(src = "land/267087.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id282040 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/282040.jpg", 
+    output$id282040 <- renderImage({list(src = "land/282040.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id329090 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/329090.jpg", 
+    output$id329090 <- renderImage({list(src = "land/329090.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id336259 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/336259.jpg", 
+    output$id336259 <- renderImage({list(src = "land/336259.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id336489 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/336489.jpg", 
+    output$id336489 <- renderImage({list(src = "land/336489.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id337491 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337491.jpg", 
+    output$id337491 <- renderImage({list(src = "land/337491.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id337699 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337699.jpg", 
+    output$id337699 <- renderImage({list(src = "land/337699.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id359362 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/359362.jpg", 
+    output$id359362 <- renderImage({list(src = "land/359362.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id359882 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/359882.jpg", 
+    output$id359882 <- renderImage({list(src = "land/359882.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id435621 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/435621.jpg", 
+    output$id435621 <- renderImage({list(src = "land/435621.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id435809 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/435809.jpg", 
+    output$id435809 <- renderImage({list(src = "land/435809.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id435839 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/435839.jpg", 
+    output$id435839 <- renderImage({list(src = "land/435839.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id437261 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/437261.jpg", 
+    output$id437261 <- renderImage({list(src = "land/437261.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id437283 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/437283.jpg", 
+    output$id437283 <- renderImage({list(src = "land/437283.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id438417 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/438417.jpg", 
+    output$id438417 <- renderImage({list(src = "land/438417.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id438816 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/438816.jpg", 
+    output$id438816 <- renderImage({list(src = "land/438816.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id441769 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/441769.jpg", 
+    output$id441769 <- renderImage({list(src = "land/441769.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id446563 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/446563.jpg", 
+    output$id446563 <- renderImage({list(src = "land/446563.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id451092 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451092.jpg", 
+    output$id451092 <- renderImage({list(src = "land/451092.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id453183 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/453183.jpg", 
+    output$id453183 <- renderImage({list(src = "land/453183.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id458967 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/458967.jpg", 
+    output$id458967 <- renderImage({list(src = "land/458967.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id459092 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/459092.jpg", 
+    output$id459092 <- renderImage({list(src = "land/459092.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id459193 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/459193.jpg", 
+    output$id459193 <- renderImage({list(src = "land/459193.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id503271 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/503271.jpg", 
+    output$id503271 <- renderImage({list(src = "land/503271.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id503625 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/503625.jpg", 
+    output$id503625 <- renderImage({list(src = "land/503625.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id694642 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/694642.jpg", 
+    output$id694642 <- renderImage({list(src = "land/694642.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
   #display flower pictures
-  output$id802 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/802.jpg", 
+  output$id802 <- renderImage({list(src = "flower/802.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id1503 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/1503.jpg", 
+  output$id1503 <- renderImage({list(src = "flower/1503.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id4923 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/4923.jpg", 
+  output$id4923 <- renderImage({list(src = "flower/4923.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id5582 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/5582.jpg", 
+  output$id5582 <- renderImage({list(src = "flower/5582.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id6186 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/6186.jpg", 
+  output$id6186 <- renderImage({list(src = "flower/6186.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11380 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/11380.jpg", 
+  output$id11380 <- renderImage({list(src = "flower/11380.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13604 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13604.jpg", 
+  output$id13604 <- renderImage({list(src = "flower/13604.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13606 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13606.jpg", 
+  output$id13606 <- renderImage({list(src = "flower/13606.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13907 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/13907.jpg", 
+  output$id13907 <- renderImage({list(src = "flower/13907.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id14092 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/14092.jpg", 
+  output$id14092 <- renderImage({list(src = "flower/14092.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id14494 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/14494.jpg", 
+  output$id14494 <- renderImage({list(src = "flower/14494.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id15988 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/15988.jpg", 
+  output$id15988 <- renderImage({list(src = "flower/15988.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37557 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/37557.jpg", 
+  output$id37557 <- renderImage({list(src = "flower/37557.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39733 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/39733.jpg", 
+  output$id39733 <- renderImage({list(src = "flower/39733.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40524 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/40524.jpg", 
+  output$id40524 <- renderImage({list(src = "flower/40524.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40527 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/40527.jpg", 
+  output$id40527 <- renderImage({list(src = "flower/40527.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id42298 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/42298.jpg", 
+  output$id42298 <- renderImage({list(src = "flower/42298.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id42308 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/42308.jpg", 
+  output$id42308 <- renderImage({list(src = "flower/42308.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id44859 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/44859.jpg", 
+  output$id44859 <- renderImage({list(src = "flower/44859.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id44987 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/44987.jpg", 
+  output$id44987 <- renderImage({list(src = "flower/44987.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id50799 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/50799.jpg", 
+  output$id50799 <- renderImage({list(src = "flower/50799.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id75909 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/75909.jpg", 
+  output$id75909 <- renderImage({list(src = "flower/75909.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id79101 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/79101.jpg", 
+  output$id79101 <- renderImage({list(src = "flower/79101.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id81132 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/81132.jpg", 
+  output$id81132 <- renderImage({list(src = "flower/81132.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id81134 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/81134.jpg", 
+  output$id81134 <- renderImage({list(src = "flower/81134.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id82433 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/82433.jpg", 
+  output$id82433 <- renderImage({list(src = "flower/82433.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id194432 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/194432.jpg", 
+  output$id194432 <- renderImage({list(src = "flower/194432.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id202192 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/202192.jpg", 
+  output$id202192 <- renderImage({list(src = "flower/202192.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id206499 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/206499.jpg", 
+  output$id206499 <- renderImage({list(src = "flower/206499.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id208523 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/208523.jpg", 
+  output$id208523 <- renderImage({list(src = "flower/208523.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id209329 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/209329.jpg", 
+  output$id209329 <- renderImage({list(src = "flower/209329.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id265726 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/265726.jpg", 
+  output$id265726 <- renderImage({list(src = "flower/265726.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337500 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/337500.jpg", 
+  output$id337500 <- renderImage({list(src = "flower/337500.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id368847 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/368847.jpg", 
+  output$id368847 <- renderImage({list(src = "flower/368847.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436121 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/436121.jpg", 
+  output$id436121 <- renderImage({list(src = "flower/436121.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437971 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/437971.jpg", 
+  output$id437971 <- renderImage({list(src = "flower/437971.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id446218 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/446218.jpg", 
+  output$id446218 <- renderImage({list(src = "flower/446218.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id446646 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/446646.jpg", 
+  output$id446646 <- renderImage({list(src = "flower/446646.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id447568 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/447568.jpg", 
+  output$id447568 <- renderImage({list(src = "flower/447568.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451091 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451091.jpg", 
+  output$id451091 <- renderImage({list(src = "flower/451091.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451367 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451367.jpg", 
+  output$id451367 <- renderImage({list(src = "flower/451367.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451470 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451470.jpg", 
+  output$id451470 <- renderImage({list(src = "flower/451470.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451490 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/451490.jpg", 
+  output$id451490 <- renderImage({list(src = "flower/451490.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id452813 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/452813.jpg", 
+  output$id452813 <- renderImage({list(src = "flower/452813.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id453243 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/453243.jpg", 
+  output$id453243 <- renderImage({list(src = "flower/453243.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id454013 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/454013.jpg", 
+  output$id454013 <- renderImage({list(src = "flower/454013.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id463188 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/463188.jpg", 
+  output$id463188 <- renderImage({list(src = "flower/463188.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id468106 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/468106.jpg", 
+  output$id468106 <- renderImage({list(src = "flower/468106.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id548339 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/548339.jpg", 
+  output$id548339 <- renderImage({list(src = "flower/548339.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id696866 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/696866.jpg", 
+  output$id696866 <- renderImage({list(src = "flower/696866.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id827660 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/public_highlights/827660.jpg", 
+  output$id827660 <- renderImage({list(src = "flower/827660.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
     #red pictures; pulling pictures from red folder: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-output$id3395 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/3395.jpg", 
+output$id3395 <- renderImage({list(src = "red/3395.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id7586 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/7586.jpg", 
+  output$id7586 <- renderImage({list(src = "red/7586.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id7604 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/7604.jpg", 
+  output$id7604 <- renderImage({list(src = "red/7604.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id14053 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/14053.jpg", 
+  output$id14053 <- renderImage({list(src = "red/14053.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id14931 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/14931.jpg", 
+  output$id14931 <- renderImage({list(src = "red/14931.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id24014 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/24014.jpg", 
+  output$id24014 <- renderImage({list(src = "red/24014.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37802 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/37802.jpg", 
+  output$id37802 <- renderImage({list(src = "red/37802.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37971 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/37971.jpg", 
+  output$id37971 <- renderImage({list(src = "red/37971.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38011 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/38011.jpg", 
+  output$id38011 <- renderImage({list(src = "red/38011.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id60870 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/60870.jpg", 
+  output$id60870 <- renderImage({list(src = "red/60870.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id74906 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/74906.jpg", 
+  output$id74906 <- renderImage({list(src = "red/74906.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id78190 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/78190.jpg", 
+  output$id78190 <- renderImage({list(src = "red/78190.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id107375 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/107375.jpg", 
+  output$id107375 <- renderImage({list(src = "red/107375.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id315786 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/315786.jpg", 
+  output$id315786 <- renderImage({list(src = "red/315786.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id317736 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/317736.jpg", 
+  output$id317736 <- renderImage({list(src = "red/317736.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437372 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/437372.jpg", 
+  output$id437372 <- renderImage({list(src = "red/437372.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437609 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/437609.jpg", 
+  output$id437609 <- renderImage({list(src = "red/437609.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id445297 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/445297.jpg", 
+  output$id445297 <- renderImage({list(src = "red/445297.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id450818 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/450818.jpg", 
+  output$id450818 <- renderImage({list(src = "red/450818.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451400 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/451400.jpg", 
+  output$id451400 <- renderImage({list(src = "red/451400.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459131 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/459131.jpg", 
+  output$id459131 <- renderImage({list(src = "red/459131.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id466580 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/466580.jpg", 
+  output$id466580 <- renderImage({list(src = "red/466580.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id682011 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/682011.jpg", 
+  output$id682011 <- renderImage({list(src = "red/682011.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id681372 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/681372.jpg", 
+  output$id681372 <- renderImage({list(src = "red/681372.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id714877 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/714877.jpg", 
+  output$id714877 <- renderImage({list(src = "red/714877.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id717587 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/717587.jpg", 
+  output$id717587 <- renderImage({list(src = "red/717587.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751505 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/751505.jpg", 
+  output$id751505 <- renderImage({list(src = "red/751505.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751500 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/751500.jpg", 
+  output$id751500 <- renderImage({list(src = "red/751500.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751515 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red/751515.jpg", 
+  output$id751515 <- renderImage({list(src = "red/751515.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11207 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/11207.jpg", 
+  output$id11207 <- renderImage({list(src = "red2/11207.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id16687 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/16687.jpg", 
+  output$id16687 <- renderImage({list(src = "red2/16687.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id199708 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/199708.jpg", 
+  output$id199708 <- renderImage({list(src = "red2/199708.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id24931 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/24931.jpg", 
+  output$id24931 <- renderImage({list(src = "red2/24931.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37966 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/37966.jpg", 
+  output$id37966 <- renderImage({list(src = "red2/37966.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id435641 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/435641.jpg", 
+  output$id435641 <- renderImage({list(src = "red2/435641.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436504 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/436504.jpg", 
+  output$id436504 <- renderImage({list(src = "red2/436504.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id438605 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/438605.jpg", 
+  output$id438605 <- renderImage({list(src = "red2/438605.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id452845 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/452845.jpg", 
+  output$id452845 <- renderImage({list(src = "red2/452845.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id458978 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/458978.jpg", 
+  output$id458978 <- renderImage({list(src = "red2/458978.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459052 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/459052.jpg", 
+  output$id459052 <- renderImage({list(src = "red2/459052.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459055 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/459055.jpg", 
+  output$id459055 <- renderImage({list(src = "red2/459055.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id470304 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/470304.jpg", 
+  output$id470304 <- renderImage({list(src = "red2/470304.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id471904 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/471904.jpg", 
+  output$id471904 <- renderImage({list(src = "red2/471904.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id475513 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/475513.jpg", 
+  output$id475513 <- renderImage({list(src = "red2/475513.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id82880 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red2/82880.jpg", 
+  output$id82880 <- renderImage({list(src = "red2/82880.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id310364 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red3/310364.jpg", 
+  output$id310364 <- renderImage({list(src = "red3/310364.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id311294 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red3/311294.jpg", 
+  output$id311294 <- renderImage({list(src = "red3/311294.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id313240 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red3/313240.jpg", 
+  output$id313240 <- renderImage({list(src = "red3/313240.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id317618 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red3/317618.jpg", 
+  output$id317618 <- renderImage({list(src = "red3/317618.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751901 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/red3/751901.jpg", 
+  output$id751901 <- renderImage({list(src = "red3/751901.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
   #display yellow pictures
    #yellow pictures; pulling pictures from yellow folder: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-  output$id1815 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/1815.jpg", 
+  output$id1815 <- renderImage({list(src = "yellow/1815.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id3158 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/3158.jpg", 
+  output$id3158 <- renderImage({list(src = "yellow/3158.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id4285 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/4285.jpg", 
+  output$id4285 <- renderImage({list(src = "yellow/4285.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id9317 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/9317.jpg", 
+  output$id9317 <- renderImage({list(src = "yellow/9317.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id22860 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/22860.jpg", 
+  output$id22860 <- renderImage({list(src = "yellow/22860.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id22876 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/22876.jpg", 
+  output$id22876 <- renderImage({list(src = "yellow/22876.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id24900 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/24900.jpg", 
+  output$id24900 <- renderImage({list(src = "yellow/24900.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id24953 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/24953.jpg", 
+  output$id24953 <- renderImage({list(src = "yellow/24953.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id37962 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/37962.jpg", 
+  output$id37962 <- renderImage({list(src = "yellow/37962.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38335 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/38335.jpg", 
+  output$id38335 <- renderImage({list(src = "yellow/38335.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39181 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/39181.jpg", 
+  output$id39181 <- renderImage({list(src = "yellow/39181.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40118 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/40118.jpg", 
+  output$id40118 <- renderImage({list(src = "yellow/40118.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id42162 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/42162.jpg", 
+  output$id42162 <- renderImage({list(src = "yellow/42162.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id65576 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/65576.jpg", 
+  output$id65576 <- renderImage({list(src = "yellow/65576.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id72301 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/72301.jpg", 
+  output$id72301 <- renderImage({list(src = "yellow/72301.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id72485 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/72485.jpg", 
+  output$id72485 <- renderImage({list(src = "yellow/72485.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id72589 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/72589.jpg", 
+  output$id72589 <- renderImage({list(src = "yellow/72589.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id75414 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/75414.jpg", 
+  output$id75414 <- renderImage({list(src = "yellow/75414.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id78191 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/78191.jpg", 
+  output$id78191 <- renderImage({list(src = "yellow/78191.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id79220 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/79220.jpg", 
+  output$id79220 <- renderImage({list(src = "yellow/79220.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id253056 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/253056.jpg", 
+  output$id253056 <- renderImage({list(src = "yellow/253056.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254595 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/254595.jpg", 
+  output$id254595 <- renderImage({list(src = "yellow/254595.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254842 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/254842.jpg", 
+  output$id254842 <- renderImage({list(src = "yellow/254842.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id255122 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/255122.jpg", 
+  output$id255122 <- renderImage({list(src = "yellow/255122.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id256970 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/256970.jpg", 
+  output$id256970 <- renderImage({list(src = "yellow/256970.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id256975 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/256975.jpg", 
+  output$id256975 <- renderImage({list(src = "yellow/256975.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id256976 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/256976.jpg", 
+  output$id256976 <- renderImage({list(src = "yellow/256976.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id309959 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/309959.jpg", 
+  output$id309959 <- renderImage({list(src = "yellow/309959.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id312747 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/312747.jpg", 
+    output$id312747 <- renderImage({list(src = "yellow/312747.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id316661 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/316661.jpg", 
+  output$id316661 <- renderImage({list(src = "yellow/316661.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id322485 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/322485.jpg", 
+  output$id322485 <- renderImage({list(src = "yellow/322485.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id322889 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/322889.jpg", 
+  output$id322889 <- renderImage({list(src = "yellow/322889.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id322903 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/322903.jpg", 
+  output$id322903 <- renderImage({list(src = "yellow/322903.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id324290 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/324290.jpg", 
+  output$id324290 <- renderImage({list(src = "yellow/324290.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id324291 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/324291.jpg", 
+    output$id324291 <- renderImage({list(src = "yellow/324291.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id325511 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/325511.jpg", 
+  output$id325511 <- renderImage({list(src = "yellow/325511.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id325710 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/325710.jpg", 
+  output$id325710 <- renderImage({list(src = "yellow/325710.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id328961 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/328961.jpg", 
+  output$id328961 <- renderImage({list(src = "yellow/328961.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437675 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/437675.jpg", 
+  output$id437675 <- renderImage({list(src = "yellow/437675.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id448401 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/448401.jpg", 
+  output$id448401 <- renderImage({list(src = "yellow/448401.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id449457 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/449457.jpg", 
+    output$id449457 <- renderImage({list(src = "yellow/449457.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451203 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/451203.jpg", 
+  output$id451203 <- renderImage({list(src = "yellow/451203.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id454738 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/454738.jpg", 
+  output$id454738 <- renderImage({list(src = "yellow/454738.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459189 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/459189.jpg", 
+  output$id459189 <- renderImage({list(src = "yellow/459189.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id464070 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/464070.jpg", 
+  output$id464070 <- renderImage({list(src = "yellow/464070.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id464483 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/464483.jpg", 
+  output$id464483 <- renderImage({list(src = "yellow/464483.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-    output$id464707 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/464707.jpg", 
+    output$id464707 <- renderImage({list(src = "yellow/464707.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id466251 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/466251.jpg", 
+  output$id466251 <- renderImage({list(src = "yellow/466251.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id466286 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/466286.jpg", 
+  output$id466286 <- renderImage({list(src = "yellow/466286.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id466296 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/466296.jpg", 
+  output$id466296 <- renderImage({list(src = "yellow/466296.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id469961 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/469961.jpg", 
+  output$id469961 <- renderImage({list(src = "yellow/469961.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id474263 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/474263.jpg", 
+  output$id474263 <- renderImage({list(src = "yellow/474263.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id476552 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/476552.jpg", 
+  output$id476552 <- renderImage({list(src = "yellow/476552.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id502377 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/502377.jpg", 
+  output$id502377 <- renderImage({list(src = "yellow/502377.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id547376 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/547376.jpg", 
+  output$id547376 <- renderImage({list(src = "yellow/547376.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id547771 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/547771.jpg", 
+  output$id547771 <- renderImage({list(src = "yellow/547771.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id547900 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/547900.jpg", 
+  output$id547900 <- renderImage({list(src = "yellow/547900.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id700508 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/700508.jpg", 
+  output$id700508 <- renderImage({list(src = "yellow/700508.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id814668 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/814668.jpg", 
+  output$id814668 <- renderImage({list(src = "yellow/814668.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id845714 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/yellow/845714.jpg", 
+  output$id845714 <- renderImage({list(src = "yellow/845714.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
     #green pictures; pulling pictures from green folder: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-  output$id632 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/632.jpg", 
+  output$id632 <- renderImage({list(src = "green/632.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id1524 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/1524.jpg", 
+  output$id1524 <- renderImage({list(src = "green/1524.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id9480 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/9480.jpg", 
+  output$id9480 <- renderImage({list(src = "green/9480.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11096 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/11096.jpg", 
+  output$id11096 <- renderImage({list(src = "green/11096.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11757 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/11757.jpg", 
+  output$id11757 <- renderImage({list(src = "green/11757.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id13223 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/13223.jpg", 
+  output$id13223 <- renderImage({list(src = "green/13223.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id21698 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/21698.jpg", 
+  output$id21698 <- renderImage({list(src = "green/21698.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id22871 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/22871.jpg", 
+  output$id22871 <- renderImage({list(src = "green/22871.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id24320 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/24320.jpg", 
+  output$id24320 <- renderImage({list(src = "green/24320.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37743 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/37743.jpg", 
+  output$id37743 <- renderImage({list(src = "green/37743.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37747 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/37747.jpg", 
+  output$id37747 <- renderImage({list(src = "green/37747.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id37947 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/37947.jpg", 
+  output$id37947 <- renderImage({list(src = "green/37947.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38039 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/38039.jpg", 
+  output$id38039 <- renderImage({list(src = "green/38039.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39649 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/39649.jpg", 
+  output$id39649 <- renderImage({list(src = "green/39649.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39936 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/39936.jpg", 
+  output$id39936 <- renderImage({list(src = "green/39936.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id42641 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/42641.jpg", 
+  output$id42641 <- renderImage({list(src = "green/42641.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id50688 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/50688.jpg", 
+  output$id50688 <- renderImage({list(src = "green/50688.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id81168 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/81168.jpg", 
+  output$id81168 <- renderImage({list(src = "green/81168.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id201633 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/201633.jpg", 
+  output$id201633 <- renderImage({list(src = "green/201633.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id209104 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/209104.jpg", 
+  output$id209104 <- renderImage({list(src = "green/209104.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id231667 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/231667.jpg", 
+  output$id231667 <- renderImage({list(src = "green/231667.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id256861 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/256861.jpg", 
+  output$id256861 <- renderImage({list(src = "green/256861.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id322499 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/322499.jpg", 
+  output$id322499 <- renderImage({list(src = "green/322499.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id325584 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/325584.jpg", 
+  output$id325584 <- renderImage({list(src = "green/325584.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337061 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/337061.jpg", 
+  output$id337061 <- renderImage({list(src = "green/337061.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id337071 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/337071.jpg", 
+  output$id337071 <- renderImage({list(src = "green/337071.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436575 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/436575.jpg", 
+  output$id436575 <- renderImage({list(src = "green/436575.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-    output$id437053 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/437053.jpg", 
+    output$id437053 <- renderImage({list(src = "green/437053.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437299 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/437299.jpg", 
+  output$id437299 <- renderImage({list(src = "green/437299.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437658 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/437658.jpg", 
+  output$id437658 <- renderImage({list(src = "green/437658.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id446560 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/446560.jpg", 
+  output$id446560 <- renderImage({list(src = "green/446560.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id448183 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/448183.jpg", 
+  output$id448183 <- renderImage({list(src = "green/448183.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id449348 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/449348.jpg", 
+  output$id449348 <- renderImage({list(src = "green/449348.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11375 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green2/11375.jpg", 
+  output$id11375 <- renderImage({list(src = "green2/11375.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id455082 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/455082.jpg", 
+  output$id455082 <- renderImage({list(src = "green/455082.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-    output$id459038 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/459038.jpg", 
+    output$id459038 <- renderImage({list(src = "green/459038.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459208 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/459208.jpg", 
+  output$id459208 <- renderImage({list(src = "green/459208.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459251 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/459251.jpg", 
+  output$id459251 <- renderImage({list(src = "green/459251.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id465991 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/465991.jpg", 
+  output$id465991 <- renderImage({list(src = "green/465991.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id467642 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/467642.jpg", 
+  output$id467642 <- renderImage({list(src = "green/467642.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id470298 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/470298.jpg", 
+  output$id470298 <- renderImage({list(src = "green/470298.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id472562 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/472562.jpg", 
+  output$id472562 <- renderImage({list(src = "green/472562.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id478211 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/478211.jpg", 
+  output$id478211 <- renderImage({list(src = "green/478211.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-    output$id545213 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/545213.jpg", 
+    output$id545213 <- renderImage({list(src = "green/545213.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id547556 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/547556.jpg", 
+  output$id547556 <- renderImage({list(src = "green/547556.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id548264 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/548264.jpg", 
+  output$id548264 <- renderImage({list(src = "green/548264.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id548344 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/548344.jpg", 
+  output$id548344 <- renderImage({list(src = "green/548344.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id591851 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/591851.jpg", 
+  output$id591851 <- renderImage({list(src = "green/591851.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id678732 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/678732.jpg", 
+  output$id678732 <- renderImage({list(src = "green/678732.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id681149 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/681149.jpg", 
+  output$id681149 <- renderImage({list(src = "green/681149.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id701989 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/701989.jpg", 
+  output$id701989 <- renderImage({list(src = "green/701989.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-    output$id702563 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/702563.jpg", 
+    output$id702563 <- renderImage({list(src = "green/702563.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id719486 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/green/719486.jpg", 
+  output$id719486 <- renderImage({list(src = "green/719486.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
   
 
   #display blue pictures
-  output$id1662 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/1662.jpg", 
+  output$id1662 <- renderImage({list(src = "blue/1662.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id4470 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/4470.jpg", 
+  output$id4470 <- renderImage({list(src = "blue/4470.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11388 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/11388.jpg", 
+  output$id11388 <- renderImage({list(src = "blue/11388.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id21209 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/21209.jpg", 
+  output$id21209 <- renderImage({list(src = "blue/21209.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id22932 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/22932.jpg", 
+  output$id22932 <- renderImage({list(src = "blue/22932.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id37450 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/37450.jpg", 
+  output$id37450 <- renderImage({list(src = "blue/37450.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39666 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/39666.jpg", 
+  output$id39666 <- renderImage({list(src = "blue/39666.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id39738 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/39738.jpg", 
+  output$id39738 <- renderImage({list(src = "blue/39738.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id50342 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/50342.jpg", 
+  output$id50342 <- renderImage({list(src = "blue/50342.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id78193 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/78193.jpg", 
+  output$id78193 <- renderImage({list(src = "blue/78193.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id78195 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/78195.jpg", 
+  output$id78195 <- renderImage({list(src = "blue/78195.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id81136 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/81136.jpg", 
+  output$id81136 <- renderImage({list(src = "blue/81136.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id191259 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/191259.jpg", 
+  output$id191259 <- renderImage({list(src = "blue/191259.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id193614 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/193614.jpg", 
+  output$id193614 <- renderImage({list(src = "blue/193614.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id205116 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/205116.jpg", 
+  output$id205116 <- renderImage({list(src = "blue/205116.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id205250 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/205250.jpg", 
+  output$id205250 <- renderImage({list(src = "blue/205250.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id209063 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/209063.jpg", 
+  output$id209063 <- renderImage({list(src = "blue/209063.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id230011 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/230011.jpg", 
+  output$id230011 <- renderImage({list(src = "blue/230011.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id245787 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/245787.jpg", 
+  output$id245787 <- renderImage({list(src = "blue/245787.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id249414 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/249414.jpg", 
+  output$id249414 <- renderImage({list(src = "blue/249414.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id311021 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/311021.jpg", 
+  output$id311021 <- renderImage({list(src = "blue/311021.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id312677 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/312677.jpg", 
+  output$id312677 <- renderImage({list(src = "blue/312677.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11114 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/11114.jpg", 
+  output$id11114 <- renderImage({list(src = "blue/11114.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id435882 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/435882.jpg", 
+  output$id435882 <- renderImage({list(src = "blue/435882.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436528 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/436528.jpg", 
+  output$id436528 <- renderImage({list(src = "blue/436528.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436658 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/436658.jpg", 
+  output$id436658 <- renderImage({list(src = "blue/436658.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437455 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/437455.jpg", 
+  output$id437455 <- renderImage({list(src = "blue/437455.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id444897 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/444897.jpg", 
+  output$id444897 <- renderImage({list(src = "blue/444897.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id446567 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/446567.jpg", 
+  output$id446567 <- renderImage({list(src = "blue/446567.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id446996 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/446996.jpg", 
+  output$id446996 <- renderImage({list(src = "blue/446996.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id448671 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/448671.jpg", 
+  output$id448671 <- renderImage({list(src = "blue/448671.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id449533 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/449533.jpg", 
+  output$id449533 <- renderImage({list(src = "blue/449533.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id449537 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/449537.jpg", 
+  output$id449537 <- renderImage({list(src = "blue/449537.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id450409 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/450409.jpg", 
+  output$id450409 <- renderImage({list(src = "blue/450409.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451102 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/451102.jpg", 
+  output$id451102 <- renderImage({list(src = "blue/451102.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id451286 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/451286.jpg", 
+  output$id451286 <- renderImage({list(src = "blue/451286.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459200 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/459200.jpg", 
+  output$id459200 <- renderImage({list(src = "blue/459200.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459245 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/459245.jpg", 
+  output$id459245 <- renderImage({list(src = "blue/459245.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id469858 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/469858.jpg", 
+  output$id469858 <- renderImage({list(src = "blue/469858.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id469887 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/469887.jpg", 
+  output$id469887 <- renderImage({list(src = "blue/469887.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id500709 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/500709.jpg", 
+  output$id500709 <- renderImage({list(src = "blue/500709.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id501691 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/501691.jpg", 
+  output$id501691 <- renderImage({list(src = "blue/501691.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544498 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/544498.jpg", 
+  output$id544498 <- renderImage({list(src = "blue/544498.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id544509 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/544509.jpg", 
+  output$id544509 <- renderImage({list(src = "blue/544509.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id549169 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/549169.jpg", 
+  output$id549169 <- renderImage({list(src = "blue/549169.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751510 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/751510.jpg", 
+  output$id751510 <- renderImage({list(src = "blue/751510.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id751519 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/751519.jpg", 
+  output$id751519 <- renderImage({list(src = "blue/751519.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id813852 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/813852.jpg", 
+  output$id813852 <- renderImage({list(src = "blue/813852.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id814025 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/814025.jpg", 
+  output$id814025 <- renderImage({list(src = "blue/814025.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id823657 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/823657.jpg", 
+  output$id823657 <- renderImage({list(src = "blue/823657.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id823659 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/blue/823659.jpg", 
+  output$id823659 <- renderImage({list(src = "blue/823659.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
 
 
   #black pictures; pulling pictures from black folder: LATER MAKE PATHS RELATIVE AFTER MOVING EVERYTHING TO SAME LOCATION
-  output$id5624 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/5624.jpg", 
+  output$id5624 <- renderImage({list(src = "black/5624.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id9724<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/9724.jpg", 
+  output$id9724<- renderImage({list(src = "black/9724.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10465 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/10465.jpg", 
+  output$id10465 <- renderImage({list(src = "black/10465.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10469 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/10469.jpg", 
+  output$id10469 <- renderImage({list(src = "black/10469.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10527<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/10527.jpg", 
+  output$id10527<- renderImage({list(src = "black/10527.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10813 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/10813.jpg", 
+  output$id10813 <- renderImage({list(src = "black/10813.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id10827 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/10827.jpg", 
+  output$id10827 <- renderImage({list(src = "black/10827.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11050 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11050.jpg", 
+  output$id11050 <- renderImage({list(src = "black/11050.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id11055 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11055.jpg", 
+  output$id11055 <- renderImage({list(src = "black/11055.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11133 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11133.jpg", 
+  output$id11133 <- renderImage({list(src = "black/11133.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11263 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11263.jpg", 
+  output$id11263 <- renderImage({list(src = "black/11263.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11268 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11268.jpg", 
+  output$id11268 <- renderImage({list(src = "black/11268.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11269<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11269.jpg", 
+  output$id11269<- renderImage({list(src = "black/11269.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id11764 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/11764.jpg", 
+  output$id11764 <- renderImage({list(src = "black/11764.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id12670 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/12670.jpg", 
+  output$id12670 <- renderImage({list(src = "black/12670.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13211<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/13211.jpg", 
+  output$id13211<- renderImage({list(src = "black/13211.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id13245 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/13245.jpg", 
+  output$id13245 <- renderImage({list(src = "black/13245.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id14049 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/14049.jpg", 
+  output$id14049 <- renderImage({list(src = "black/14049.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id22506 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/22506.jpg", 
+  output$id22506 <- renderImage({list(src = "black/22506.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id24975 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/24975.jpg", 
+  output$id24975 <- renderImage({list(src = "black/24975.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id27789 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/27789.jpg", 
+  output$id27789 <- renderImage({list(src = "black/27789.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id38127 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/38127.jpg", 
+  output$id38127 <- renderImage({list(src = "black/38127.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id40447 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/40447.jpg", 
+  output$id40447 <- renderImage({list(src = "black/40447.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id44696<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/44696.jpg", 
+  output$id44696<- renderImage({list(src = "black/44696.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id50486 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/50486.jpg", 
+  output$id50486 <- renderImage({list(src = "black/50486.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436839 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/436839.jpg", 
+  output$id436839 <- renderImage({list(src = "black/436839.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id193506<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/193506.jpg", 
+  output$id193506<- renderImage({list(src = "black/193506.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id194622 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/194622.jpg", 
+  output$id194622 <- renderImage({list(src = "black/194622.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id247964 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/247964.jpg", 
+  output$id247964 <- renderImage({list(src = "black/247964.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id253349 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/253349.jpg", 
+  output$id253349 <- renderImage({list(src = "black/253349.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id253351 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/253351.jpg", 
+  output$id253351 <- renderImage({list(src = "black/253351.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254801 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/254801.jpg", 
+  output$id254801 <- renderImage({list(src = "black/254801.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id254896 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/254896.jpg", 
+  output$id254896 <- renderImage({list(src = "black/254896.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id255154 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/255154.jpg", 
+  output$id255154 <- renderImage({list(src = "black/255154.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id267124<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/267124.jpg", 
+  output$id267124<- renderImage({list(src = "black/267124.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id339671 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/339671.jpg", 
+  output$id339671 <- renderImage({list(src = "black/339671.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id435802 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/435802.jpg", 
+  output$id435802 <- renderImage({list(src = "black/435802.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436253<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/436253.jpg", 
+  output$id436253<- renderImage({list(src = "black/436253.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id436944 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/436944.jpg", 
+  output$id436944 <- renderImage({list(src = "black/436944.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437056 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/437056.jpg", 
+  output$id437056 <- renderImage({list(src = "black/437056.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437394 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/437394.jpg", 
+  output$id437394 <- renderImage({list(src = "black/437394.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id437397 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/437397.jpg", 
+  output$id437397 <- renderImage({list(src = "black/437397.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437487 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/437487.jpg", 
+  output$id437487 <- renderImage({list(src = "black/437487.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id437532 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/437532.jpg", 
+  output$id437532 <- renderImage({list(src = "black/437532.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id438815 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/438815.jpg", 
+  output$id438815 <- renderImage({list(src = "black/438815.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459080<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/459080.jpg", 
+  output$id459080<- renderImage({list(src = "black/459080.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459083 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/459083.jpg", 
+  output$id459083 <- renderImage({list(src = "black/459083.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459084 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/459084.jpg", 
+  output$id459084 <- renderImage({list(src = "black/459084.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id459254<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/459254.jpg", 
+  output$id459254<- renderImage({list(src = "black/459254.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id473008 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/473008.jpg", 
+  output$id473008 <- renderImage({list(src = "black/473008.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id500605 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/500605.jpg", 
+  output$id500605 <- renderImage({list(src = "black/500605.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id500637 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/500637.jpg", 
+  output$id500637 <- renderImage({list(src = "black/500637.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id500928 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/500928.jpg", 
+  output$id500928 <- renderImage({list(src = "black/500928.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id501767 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/501767.jpg", 
+  output$id501767 <- renderImage({list(src = "black/501767.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id502325 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/502325.jpg", 
+  output$id502325 <- renderImage({list(src = "black/502325.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id502761 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/502761.jpg", 
+  output$id502761 <- renderImage({list(src = "black/502761.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id505722<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/505722.jpg", 
+  output$id505722<- renderImage({list(src = "black/505722.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id545146 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/545146.jpg", 
+  output$id545146 <- renderImage({list(src = "black/545146.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id547257 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/547257.jpg", 
+  output$id547257 <- renderImage({list(src = "black/547257.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id591827<- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/591827.jpg", 
+  output$id591827<- renderImage({list(src = "black/591827.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id591830 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/591830.jpg", 
+  output$id591830 <- renderImage({list(src = "black/591830.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id591863 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/591863.jpg", 
+  output$id591863 <- renderImage({list(src = "black/591863.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id656430 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/656430.jpg", 
+  output$id656430 <- renderImage({list(src = "black/656430.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE) 
-  output$id717563 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/717563.jpg", 
+  output$id717563 <- renderImage({list(src = "black/717563.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id752047 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/752047.jpg", 
+  output$id752047 <- renderImage({list(src = "black/752047.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id764095 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/764095.jpg", 
+  output$id764095 <- renderImage({list(src = "black/764095.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)
-  output$id770850 <- renderImage({list(src = "C:/Users/Isabel/Documents/Grad_school/Capstone_INFO698/black/770850.jpg", 
+  output$id770850 <- renderImage({list(src = "black/770850.jpg", 
          contentType = "image/jpg", alt = "Face", height = h)},deleteFile = FALSE)}
   
 
