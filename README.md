@@ -1,7 +1,7 @@
 # art-in-a-haystack
 
 ## Overview
-Art in a Haystack is a virtual art museum built with `Shiny` in `R` displaying public domain art from the Metropolitan Museum of Art.
+Art in a Haystack is a digital art museum built with `Shiny` in `R` displaying public domain art from the Metropolitan Museum of Art.
 
 The exhibits in Art in a Haystack are arranged by subject or color, rather than the typical practice of grouping art from the same artistic movement, so that art from different places and time can be viewed together and compared. 
 
